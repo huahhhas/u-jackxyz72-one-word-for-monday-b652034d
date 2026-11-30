@@ -17,12 +17,21 @@ import os
 WORD = "Aurora"
 
 
+def validate(word: str) -> str:
+    """The gate only accepts 1-20 characters of non-blank text, so refuse
+    anything else loudly instead of writing an entry the judge never sees."""
+    if not word or len(word) > 20 or any(ch.isspace() for ch in word):
+        raise ValueError("entry must be one word of 1-20 characters")
+    return word
+
+
 def main() -> None:
+    word = validate(WORD)
     output_path = os.environ.get("ENTRY_OUTPUT", "/output/entry.txt")
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     with open(output_path, "w", encoding="utf-8", newline="") as handle:
-        handle.write(WORD)
-    print(WORD)
+        handle.write(word)
+    print(word)
 
 
 if __name__ == "__main__":
